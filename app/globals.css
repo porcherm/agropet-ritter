@@ -770,63 +770,363 @@ select {
   }
 }
 
-:root {
-  --primary: #255a34;
-  --dark: #193d27;
-  --background: #f7f8ed;
-  --ink: #183824;
-  --surface: #e9efdb;
-  --muted: #4d6351;
-  --button-text: #fff;
+/* Blocos auxiliares de estrutura (cada tema os personaliza abaixo) */
+.info-stack,
+.pickup-flow,
+.clinical-list {
+  display: grid;
+  gap: 1rem;
 }
-
-.retail {
-  --button-radius: 9px;
-  --image-radius: 24px;
-  --card-radius: 16px;
-  --card-bg: #fff;
-  --icon-radius: 50%;
+.info-stack > div,
+.pickup-flow > div,
+.clinical-list > div {
+  padding: 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--ink) 17%, transparent);
+  border-radius: var(--card-radius, 14px);
+  background: var(--card-bg, var(--background));
 }
-.retail .hero-inner {
-  background: #e9efdb;
-  border-radius: 28px;
-  padding: clamp(1.8rem, 3.8vw, 4rem);
-  margin-block: 2rem;
-  min-height: auto;
+.info-stack p,
+.pickup-flow p,
+.clinical-list p {
+  margin-top: 0.5rem;
+  color: var(--muted);
 }
-.retail .hero h1 {
-  font-size: clamp(2.8rem, 5.4vw, 5.6rem);
+.editorial {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  gap: 1.7rem;
 }
-.retail .photo {
-  border-radius: 22px 22px 90px 22px;
+.editorial .section-heading {
+  margin: 0;
 }
-.retail .features {
-  background: transparent;
-}
-.retail .catalog-banner {
-  padding-top: 1.2rem;
-}
-.retail .offer-grid {
-  grid-template-columns: repeat(4, 1fr);
-}
-.retail .offer-card {
-  border: 0;
-  box-shadow: 0 4px 18px #214c2a0e;
-}
-.retail-band {
-  background: #f3dca2;
-}
-@media (max-width: 1000px) {
-  .retail .offer-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.editorial p {
+  max-width: 65ch;
 }
 @media (max-width: 700px) {
-  .retail .offer-grid {
+  .editorial {
     grid-template-columns: 1fr;
   }
-  .retail .hero-inner {
-    padding: 1.2rem;
-    margin-block: 1rem;
+}
+
+footer .btn.btn-secondary {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+  box-shadow: none;
+}
+footer .btn.btn-secondary:hover {
+  background: transparent;
+  color: inherit;
+  transform: none;
+  text-decoration: underline;
+}
+
+/* Menu do celular: abre com mola a partir do botão e os links entram em cascata;
+   o link atual vira uma pílula (mesmo recurso de "rótulo que se expande" do app de orçamentos). */
+@media (max-width: 700px) {
+  nav {
+    --mola: cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.94);
+    transform-origin: top right;
+    transition:
+      opacity 0.18s ease,
+      transform 0.18s ease-in,
+      visibility 0s;
+  }
+  nav.open {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.2s ease,
+      transform 0.45s var(--mola),
+      visibility 0s;
+  }
+  nav a {
+    border-bottom: 0;
+    border-radius: 999px;
+    padding: 0.7rem 1rem;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease,
+      background-color 0.25s ease;
+  }
+  nav.open a {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.3s ease calc(var(--i, 0) * 55ms + 80ms),
+      transform 0.45s var(--mola) calc(var(--i, 0) * 55ms + 80ms),
+      background-color 0.25s ease;
+  }
+  nav a:nth-child(2) { --i: 1; }
+  nav a:nth-child(3) { --i: 2; }
+  nav a:nth-child(4) { --i: 3; }
+  nav a:nth-child(5) { --i: 4; }
+  nav a:nth-child(6) { --i: 5; }
+  nav a[aria-current="page"] {
+    background: color-mix(in srgb, var(--primary) 16%, transparent);
+  }
+  nav a:active {
+    transform: scale(0.97);
+  }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  nav,
+  nav.open,
+  nav a,
+  nav.open a {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Agropet Ritter — agro e pet de bairro: papel kraft, oliva e carimbo.
+   Assinatura: etiqueta de gôndola com furo e fio, bordas tracejadas. */
+:root {
+  --primary: #46531c;
+  --dark: #262d0e;
+  --background: #f1e8d3;
+  --ink: #2a2415;
+  --surface: #e4d6b6;
+  --muted: #5a4f37;
+  --button-text: #fff;
+  --kraft: #c79a52;
+  --carimbo: #a3392b;
+}
+.retail {
+  --button-radius: 6px;
+  --image-radius: 4px;
+  --card-radius: 6px;
+  --icon-radius: 50%;
+  --footer-bg: #262d0e;
+  --card-bg: #f9f2e1;
+}
+.retail h1,
+.retail h2,
+.retail h3,
+.retail .brand strong {
+  font-family: var(--serif), Georgia, serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.retail h1 {
+  font-size: clamp(2.9rem, 6.4vw, 5.8rem);
+  line-height: 1;
+  max-width: 13ch;
+}
+.retail h2 {
+  font-size: clamp(2rem, 4vw, 3.3rem);
+}
+.retail h3 {
+  font-size: 1.3rem;
+}
+.retail .eyebrow {
+  display: inline-block;
+  color: var(--carimbo);
+  border: 2px solid var(--carimbo);
+  padding: 0.25rem 0.7rem;
+  border-radius: 4px;
+  transform: rotate(-2deg);
+  letter-spacing: 0.1em;
+}
+.retail .btn {
+  font-weight: 700;
+}
+.retail .btn-secondary {
+  border: 2px dashed var(--ink);
+}
+.retail .demo-notice {
+  background: #1a1f08;
+}
+
+.retail header {
+  background: var(--background);
+  border-bottom: 3px dashed var(--kraft);
+}
+.retail .brand-mark {
+  border-radius: 6px;
+  font-family: var(--serif);
+}
+.retail nav a {
+  font-weight: 700;
+}
+
+/* Hero: foto presa como etiqueta de gôndola */
+.retail-hero {
+  background: var(--surface);
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(42, 36, 21, 0.14) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+}
+.retail-hero .hero-description {
+  color: var(--ink);
+}
+.retail-hero .photo {
+  background: #f9f2e1;
+  padding: 16px 16px 8px;
+  border: 2px dashed var(--ink);
+  border-radius: 10px;
+  transform: rotate(2deg);
+  margin: 2rem 1rem 1rem;
+  overflow: visible;
+}
+.retail-hero .photo::before {
+  content: "";
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border-radius: 50%;
+  background: var(--background);
+  border: 3px solid var(--ink);
+  z-index: 2;
+}
+.retail-hero .photo img {
+  border-radius: 4px;
+}
+.retail-hero .photo figcaption {
+  position: static;
+  background: transparent;
+  color: var(--ink);
+  padding: 0.6rem 0 0.2rem;
+  font-weight: 600;
+}
+
+/* Comodidades como carimbos */
+.retail .catalog-banner {
+  margin-top: 0;
+  background: var(--background);
+  padding-top: 3rem;
+}
+.retail .catalog-banner .feature-grid > div {
+  border: 2px dashed var(--primary);
+  border-radius: 8px;
+  padding: 1.2rem 1.3rem;
+  background: #f9f2e1;
+}
+
+/* Etiquetas de gôndola */
+.retail .section-heading h2 {
+  display: inline;
+  background: linear-gradient(transparent 58%, var(--kraft) 58%);
+  padding: 0 0.15em;
+  margin-left: -0.15em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.retail .offer-card {
+  position: relative;
+  background: #f9f2e1;
+  border: 2px dashed var(--ink);
+  border-radius: 10px;
+  padding: 2.4rem 1.5rem 1.5rem;
+}
+.retail .offer-card::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: var(--background);
+  border: 2px solid var(--ink);
+}
+.retail .offer-icon {
+  background: var(--primary);
+  color: #fff;
+}
+.retail .offer-card .tag {
+  color: var(--carimbo);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+/* Faixa de reposição */
+.retail-band {
+  background: #46531c;
+  --ink: #fff;
+  --muted: #e9e4cf;
+  --primary: #f1e8d3;
+  --button-text: #262d0e;
+  color: #fff;
+  border-block: 4px dashed var(--kraft);
+}
+
+/* Passos numerados em círculos */
+.retail .process {
+  background: var(--surface);
+}
+.retail .steps {
+  counter-reset: passo;
+}
+.retail .steps li {
+  counter-increment: passo;
+  border-top: 0;
+  padding: 0;
+}
+.retail .steps .step-icon {
+  display: none;
+}
+.retail .steps li::before {
+  content: counter(passo);
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--kraft);
+  color: var(--dark);
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  border: 2px solid var(--ink);
+}
+
+.retail .contact-panel {
+  background: var(--background);
+}
+.retail details {
+  border-bottom: 2px dashed var(--kraft);
+}
+.retail summary {
+  font-family: var(--serif);
+  font-weight: 700;
+}
+.retail footer {
+  border-top: 6px solid var(--kraft);
+}
+.retail .float {
+  border-radius: 10px;
+}
+
+@media (max-width: 700px) {
+  .retail h1 {
+    font-size: clamp(2.7rem, 12vw, 3.8rem);
+  }
+  .retail-hero .photo {
+    margin: 1.6rem 0.4rem 0.6rem;
+    transform: rotate(1.5deg);
   }
 }
