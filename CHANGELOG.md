@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 — 22/12/2026
+
+- Polimento tipográfico: rótulos pequenos (etiquetas, eyebrows, botões, menu e perguntas) deixam de usar maiúsculas com espaçamento largo e passam a caixa normal, com no mínimo 13 px.
+
 ## 1.2.0 — 22/12/2026
 
 - Redesign visual exclusivo: conceito agro e kraft: oliva e papel kraft; assinatura visual: etiqueta de gôndola com furo e bordas tracejadas.

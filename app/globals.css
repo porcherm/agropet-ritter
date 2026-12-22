@@ -1130,3 +1130,10 @@ footer .btn.btn-secondary:hover {
     transform: rotate(1.5deg);
   }
 }
+
+/* Polimento: rótulos pequenos em caixa normal, sem tracking largo (legibilidade) */
+.retail .eyebrow, .retail .tag, .retail .offer-card .tag, .retail .btn, .retail nav a, .retail summary, .retail .offer-actions, .retail .steps li::before {
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+.retail .tag, .retail .offer-card .tag, .retail .eyebrow { font-size: 0.8125rem; }
